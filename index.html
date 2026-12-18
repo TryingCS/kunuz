@@ -4,36 +4,140 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كنوز</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='serif'>ك</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/index.css">
+<style>
+  :root{--ink:#4a3320;--panel-bg:#f7efdd;--green:#2ecc71}
+  body{margin:0;min-height:100vh;background:#efe9dc;color:var(--ink);font-family:"Amiri",serif}
+  .container{max-width:1200px;margin:0 auto;padding:2rem}
+  h1{text-align:center;font-family:"Aref Ruqaa",serif;font-size:2.5rem;margin-bottom:1rem}
+  .subtitle{text-align:center;margin-bottom:2rem;opacity:.8}
+  .filters{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+  .filter-btn{background:var(--panel-bg);border:1px solid var(--ink);padding:6px 16px;
+    cursor:pointer;border-radius:4px;font-size:.9rem;color:var(--ink)}
+  .filter-btn.active{background:var(--ink);color:var(--panel-bg)}
+  .series-section{margin-bottom:3rem}
+  .series-title{font-family:"Aref Ruqaa",serif;font-size:1.8rem;margin-bottom:1rem;
+    border-bottom:2px solid var(--ink);padding-bottom:.5rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+  .room{background:var(--panel-bg);border:2px solid var(--ink);border-radius:8px;
+    padding:1.5rem;text-decoration:none;color:inherit;transition:transform .2s;
+    max-width:350px;margin:0 auto}
+  .room:hover{transform:translateY(-4px)}
+  .room img{width:100%;border-radius:4px;margin-bottom:1rem}
+  .room h2{margin:0 0 .5rem;font-size:1.5rem}
+  .room p{margin:0;font-size:.9rem;opacity:.8}
+  footer{margin-top:3rem;text-align:center;font-size:.85rem;opacity:.7;line-height:1.8}
+  footer a{color:var(--ink)}
+  #lang-switch{position:fixed;top:1rem;inset-inline-end:1rem;
+    display:flex;gap:.5rem;z-index:100}
+  .lang-btn{background:var(--panel-bg);border:1px solid var(--ink);
+    padding:4px 12px;cursor:pointer;border-radius:4px;
+    font-size:.85rem;color:var(--ink)}
+  .lang-btn:hover,.lang-btn.active{background:var(--ink);color:var(--panel-bg)}
+</style>
 </head>
 <body>
+<nav id="lang-switch">
+  <button onclick="setLang('ar')" class="lang-btn" data-lang="ar">عربي</button>
+  <button onclick="setLang('en')" class="lang-btn" data-lang="en">English</button>
+  <button onclick="setLang('fr')" class="lang-btn" data-lang="fr">Français</button>
+</nav>
+
 <div class="container">
   <h1>كنوز</h1>
-  <div class="grid" id="rooms"></div>
+  <p class="subtitle">غرف تفاعلية للتعلم والتأمل</p>
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">الكل</button>
+    <button class="filter-btn" data-filter="hadith" onclick="setFilter('hadith')">أحاديث</button>
+    <button class="filter-btn" data-filter="quran" onclick="setFilter('quran')">قرآن</button>
+    <button class="filter-btn" data-filter="athar" onclick="setFilter('athar')">آثار</button>
+  </div>
+  <div id="rooms"></div>
 </div>
+
+<footer>
+  <p>المحتوى مستقى من الأحاديث النبوية الصحيحة والقرآن الكريم</p>
+  <p>الشرح التفصيلي على <a href="https://dorar.net/hadith" target="_blank">الدرر السنية</a></p>
+  <p><a href="https://github.com/TryingCS/kunuz" target="_blank">المصدر على GitHub</a></p>
+</footer>
+
 <script>
-  fetch('data/rooms.json').then(r=>r.json()).then(rooms=>{
-    const grid=document.getElementById('rooms');
-    rooms.forEach(room=>{
-      const a=document.createElement('a');
-      a.className='room';
-      a.href=`room.html?room=${room.id}`;
-      a.innerHTML=`
-        <img src="${room.image}" alt="${room.title.ar}">
-        <h2>${room.title.ar}</h2>
-        <p>${room.title.en}</p>
-      `;
-      grid.appendChild(a);
+  function setLang(lang) {
+    localStorage.setItem('kunuz-lang', lang);
+    location.reload();
+  }
+
+  const i18n = {
+    ar: { title: "كنوز", subtitle: "غرف تفاعلية للتعلم والتأمل", propheticLens: "العدسة النبوية", hadith: "أحاديث", quran: "قرآن", athar: "آثار", all: "الكل" },
+    en: { title: "Kunuz", subtitle: "Interactive rooms for learning & reflection", propheticLens: "Prophetic Lens", hadith: "Hadith", quran: "Quran", athar: "Athar", all: "All" },
+    fr: { title: "Kunuz", subtitle: "Salles interactives pour l'apprentissage et la réflexion", propheticLens: "Lentille prophétique", hadith: "Hadith", quran: "Coran", athar: "Athar", all: "Tous" }
+  };
+
+  const currentLang = localStorage.getItem('kunuz-lang') || 'ar';
+  const t = i18n[currentLang];
+
+  document.title = t.title;
+  document.documentElement.lang = currentLang;
+  document.querySelector('h1').textContent = t.title;
+  document.querySelector('.subtitle').textContent = t.subtitle;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+
+  let activeFilter = 'all';
+
+  function setFilter(filter) {
+    activeFilter = filter;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+    renderRooms();
+  }
+
+  function renderRooms() {
+    const grid = document.getElementById('rooms');
+    grid.innerHTML = '';
+
+    fetch('data/rooms.json').then(r => r.json()).then(rooms => {
+      // Group by series
+      const bySeries = {};
+      rooms.forEach(room => {
+        if (!bySeries[room.series]) bySeries[room.series] = [];
+        bySeries[room.series].push(room);
+      });
+
+      // Render each series
+      Object.entries(bySeries).forEach(([seriesId, seriesRooms]) => {
+        const section = document.createElement('div');
+        section.className = 'series-section';
+
+        const title = document.createElement('h2');
+        title.className = 'series-title';
+        title.textContent = seriesId === 'prophetic-lens' ? t.propheticLens : seriesId;
+        section.appendChild(title);
+
+        const gridDiv = document.createElement('div');
+        gridDiv.className = 'grid';
+
+        seriesRooms.forEach(room => {
+          const a = document.createElement('a');
+          a.className = 'room';
+          a.href = `room.html?room=${room.id}`;
+          const titleText = room.title[currentLang] || room.title.ar;
+          a.innerHTML = `
+            <img src="${room.image}" alt="${titleText}">
+            <h2>${titleText}</h2>
+            <p>${room.title.ar !== titleText ? room.title.ar : ''}</p>
+          `;
+          gridDiv.appendChild(a);
+        });
+
+        section.appendChild(gridDiv);
+        grid.appendChild(section);
+      });
     });
-  });
+  }
+
+  renderRooms();
 </script>
-  <footer class="site-footer">
-        <p>
-              <a href="https://github.com/TryingCS/kunuz" target="_blank" rel="noreferrer">View on GitHub</a>
-        </p>
-    </footer>
 </body>
 </html>

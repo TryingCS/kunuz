@@ -5,15 +5,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كنوز</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='serif'>ك</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
+<a href="index.html" id="home" aria-label="العودة إلى الفهرس">☗</a>
+<nav id="lang-switch">
+  <button onclick="setLang('ar')" class="lang-btn" data-lang="ar">عربي</button>
+  <button onclick="setLang('en')" class="lang-btn" data-lang="en">English</button>
+  <button onclick="setLang('fr')" class="lang-btn" data-lang="fr">Français</button>
+</nav>
 <div id="map"></div>
 <aside id="panel" hidden></aside>
-      
+<footer id="footer">خريطة تقريبية للتمثيل</footer>
 
 <script src="assets/js/engine.js"></script>
 </body>
