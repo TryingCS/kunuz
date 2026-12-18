@@ -8,9 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<script src="assets/js/theme.js"></script>
 <style>
-  :root{--ink:#4a3320;--panel-bg:#f7efdd;--green:#2ecc71}
-  body{margin:0;min-height:100vh;background:#efe9dc;color:var(--ink);font-family:"Amiri",serif}
+  :root{--ink:#4a3320;--panel-bg:#f7efdd;--green:#2ecc71;--bg:#efe9dc}
+  [data-theme="dark"]{--ink:#e8dcc4;--panel-bg:#2b221a;--bg:#1a1511}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Amiri",serif}
   .container{max-width:1200px;margin:0 auto;padding:2rem}
   h1{text-align:center;font-family:"Aref Ruqaa",serif;font-size:2.5rem;margin-bottom:1rem}
   .subtitle{text-align:center;margin-bottom:2rem;opacity:.8}
@@ -44,6 +46,7 @@
   <button onclick="setLang('ar')" class="lang-btn" data-lang="ar">عربي</button>
   <button onclick="setLang('en')" class="lang-btn" data-lang="en">English</button>
   <button onclick="setLang('fr')" class="lang-btn" data-lang="fr">Français</button>
+  <button id="theme-toggle" class="lang-btn" onclick="toggleTheme()">☾</button>
 </nav>
 
 <div class="container">

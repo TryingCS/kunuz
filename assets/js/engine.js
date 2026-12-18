@@ -82,7 +82,7 @@ fetch('data/rooms.json')
     }
 
     // Set background image
-    document.getElementById('map').style.backgroundImage = `url(${room.image})`;
+    document.getElementById('map').style.setProperty('--map-img', `url("${new URL(room.image, location.href).href}")`);
 
     // Load room data
     fetch(room.dataFile)
@@ -128,14 +128,17 @@ function showEntry() {
   const entry = hs.entries[currentEntryIndex];
   const totalEntries = hs.entries.length;
 
+  const translation = entry.tr[currentLang] || (currentLang === 'ar' ? '' : entry.tr.en);
+
   let html = `<button class="close">✕</button>
     <h2>${hs.place[currentLang]}</h2>
     <p class="ar">${entry.text_ar}</p>
-    <p dir="ltr">${entry.tr[currentLang] || entry.tr.en}</p>
+    ${translation ? `<p dir="ltr">${translation}</p>` : ''}
     <p class="meta">${tr(entry.type)} · ${tr(entry.source)} — ${tr(entry.grade)}</p>`;
 
   if (entry.note) {
-    html += `<p class="note">${entry.note[currentLang]}</p>`;
+    const note = entry.note[currentLang] || (currentLang === 'ar' ? '' : entry.note.en);
+    if (note) html += `<p class="note">${note}</p>`;
   }
 
   if (entry.dorar) {
