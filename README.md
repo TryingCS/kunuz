@@ -13,7 +13,7 @@ grading, optional context note, and optional link to the full sharh on Dorar.net
 ## Concept
 
 - A **room** = one background image + a JSON list of hotspots (`x`,`y` in %).
-- The **hub** (`index.html`) lists rooms as cards, grouped later by *series*.
+- The **hub** (`index.html`) lists rooms as cards,
 - Umbrella name: **Kunuz / كنوز**. Series names live inside it
   (first series: "Prophetic Lens / العدسة النبوية").
 - Desktop-first (hover, landscape) but touch-friendly: markers are 44px invisible
@@ -66,8 +66,7 @@ data/map-virtues.json   room data (currently the only room; 5 hotspots)
   (`tr[currentLang] || tr.en`); future = toggle showing one at a time.
 - Metadata (type/grade) via i18n dictionary in `engine.js`; **known gap:** source
   codes still render raw (`bukhari-muslim`) — add source labels to dictionary (TODO).
-- Any new UI string goes into the dictionary, not hardcoded (footer disclaimer in
-  `room.html` is still hardcoded AR — TODO).
+- Any new UI string goes into the dictionary,
 
 ## Content policy
 
@@ -97,14 +96,6 @@ data/map-virtues.json   room data (currently the only room; 5 hotspots)
   hotspots; paste values into the room JSON.
 - No `?room=` param → redirect to hub.
 
-## Local dev & deploy
-
-- `fetch()` needs a server: `python3 -m http.server` → `localhost:8000`
-  (`file://` will fail silently).
-- Deploy = push to `main`; GitHub Pages builds automatically.
-- **Cache gotcha:** after deploy, hard-refresh (`Ctrl+Shift+R`) or use a private
-  window; stale CSS/JSON is the #1 "my change didn't work" cause.
-
 ## Decisions log (why)
 
 - Hub + per-room home link (TODO) instead of prev/next arrows: rooms are
@@ -117,7 +108,7 @@ data/map-virtues.json   room data (currently the only room; 5 hotspots)
 ## Roadmap / TODO
 
 - [x] Room #2 (kitchen or a map layer: hijra/trade routes) to prove the template.
-- [ ] Home/فهرس stamp button inside rooms (back to hub).
+- [x] Home/فهرس stamp button inside rooms (back to hub).
 - [ ] Language toggle UI (AR default, one translation at a time).
 - [ ] i18n: source labels in dictionary; move footer/hub strings into dictionary.
 - [ ] Hub: series grouping + type filters.
